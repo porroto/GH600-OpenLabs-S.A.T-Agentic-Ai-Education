@@ -1,0 +1,44 @@
+name: OpenLab Agent Review
+
+on:
+  pull_request:
+    paths:
+      - "**.md"
+      - "**.yml"
+      - "**.yaml"
+  workflow_dispatch:
+
+jobs:
+  documentation-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: List project files
+        run: |
+          echo "OpenLab documentation review started."
+          find . -maxdepth 3 -type f \( -name "*.md" -o -name "*.yml" -o -name "*.yaml" \)
+
+      - name: Check required top-level documents
+        run: |
+          test -f README.md
+          test -f STUDY_GUIDE.md
+          test -f TECHNICAL_CHAPTER.md
+          test -f ROADMAP.md
+
+      - name: Check required OpenLab directories
+        run: |
+          test -d docs
+          test -d agents
+          test -d ola
+          test -d classroom-lab
+          test -d workflows
+
+      - name: Search for trust terms
+        run: |
+          grep -R "human-in-the-loop\|Human-in-the-Loop\|approval\|audit\|evidence" . --include="*.md"
+
+      - name: Complete
+        run: echo "OpenLab Agent Review complete."
