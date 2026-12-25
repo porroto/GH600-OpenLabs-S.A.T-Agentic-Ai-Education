@@ -69,7 +69,7 @@ The official GH-600 study guide identifies six major skill areas. This repo maps
 ## Repository Structure
 
 ```text
-openlab-gh600-agentic-ai-lab/
+GH600-OpenLabs-S.A.T-Agentic-Ai-Education/
 │
 ├── README.md
 ├── STUDY_GUIDE.md
@@ -295,8 +295,8 @@ A chapter titled:
 ### Step 1: Clone the repository
 
 ```bash
-git clone https://github.com/porroto/openlab-gh600-agentic-ai-lab.git
-cd openlab-gh600-agentic-ai-lab
+git clone https://github.com/porroto/GH600-OpenLabs-S.A.T-Agentic-Ai-Education.git
+cd GH600-OpenLabs-S.A.T-Agentic-Ai-Education
 ```
 
 ### Step 2: Read the study guide
